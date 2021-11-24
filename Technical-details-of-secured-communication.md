@@ -10,3 +10,12 @@ PC <> Board communication is one that involves transmitting the command and then
 * As a physical correction, the result obtained is divided by the degree of uniformity of the random method (from tests to packages of 100,000 combinations was 17/252, approx. 7%);
 * The PC by applying an algorithm under the ‘Block Cipher’ technique encrypts the 64-bit packet, the result is sent to the board (The ‘Block Cipher’ encryption technique is the basis of the most powerful encryption algorithm used in the field of Wireless communication, A.E.S.) 
 ![Block Cipher](https://github.com/cos55ap/UsbEncryptedComunication/blob/master/SecureTest/Wiki/BlockCipher.png)
+* In principle, the ‘Symmetric Cryptography’ technique validates the received packet using the same encryption algorithm;
+* At the time of validation the board has a series of additional security keys such as: 
+> * ‘Atomic’ command; if the current communication is interrupted / reset by a new command, a new validation of a new key is required (the old validation is no longer valid);
+> * Unique communication; each card has a 64-bit private key which makes a random code encrypted on one card, can not be valid on another card;
+> * Timed communication: if the duration of a validation exceeds a short period of time (milliseconds, seconds) the transmitted key is no longer valid;
+> * Single restart; for each hardware restart, 2 protection procedures are applied in order not to repeat the same numbering sequences: 
+> > * the granulation of the algorithm for generating the unique keys necessary for the ‘Rolling Code’ technique is modified,
+> > * the new number starts from a number generated “randomly” previously saved in the EPROM memory of the board
+> > * (two boards with the same private key will desynchronize each other by different restarts) 
