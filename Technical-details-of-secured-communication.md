@@ -1,0 +1,12 @@
+The communication with the board is a serial one, it is done through the USB port through the Virtual COM Port technology.
+Executing an command involves at least 2 calls transmitted (TX) and 2 incoming calls (RX) paired in the 1 to 1 relationship.
+The duration of the whole process is less than 0.5 seconds. 
+
+![Communication](https://github.com/cos55ap/UsbEncryptedComunication/blob/master/SecureTest/Wiki/Commnication.png)
+
+PC <> Board communication is one that involves transmitting the command and then validating it through a secure system using a combination of technologies, as follows:
+* The PC sends the execution command to the board;
+* Through the 'Rolling code' technology the board transmits a unique and unpredictable combination of 64-bit packets with the role of being validated by the PC (even if it was intercepted, the chance for it to be repeated is purely accidental; the mathematical formula is: 252 combinations taken 8 =>![Result](https://github.com/cos55ap/UsbEncryptedComunication/blob/master/SecureTest/Wiki/CombinationFormula.png));
+* As a physical correction, the result obtained is divided by the degree of uniformity of the random method (from tests to packages of 100,000 combinations was 17/252, approx. 7%);
+* The PC by applying an algorithm under the ‘Block Cipher’ technique encrypts the 64-bit packet, the result is sent to the board (The ‘Block Cipher’ encryption technique is the basis of the most powerful encryption algorithm used in the field of Wireless communication, A.E.S.) 
+![Block Cipher](https://github.com/cos55ap/UsbEncryptedComunication/blob/master/SecureTest/Wiki/BlockCipher.png)
