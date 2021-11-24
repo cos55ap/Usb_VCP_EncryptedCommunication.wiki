@@ -19,3 +19,6 @@ PC <> Board communication is one that involves transmitting the command and then
 > > * the granulation of the algorithm for generating the unique keys necessary for the ‘Rolling Code’ technique is modified,
 > > * the new number starts from a number generated “randomly” previously saved in the EPROM memory of the board
 > > * (two boards with the same private key will desynchronize each other by different restarts) 
+
+Communication example:
+https://www.youtube.com/watch?v=ANN7epI0SZM
